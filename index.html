@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are Special</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --primary-pink: #ff4d94;
+            --dark-bg: #0f0c29;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            border: 2px solid var(--primary-pink);
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #444;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-pink);
+            transition: width 0.1s linear;
+        }
+
+        .list-item {
+            background: var(--glass-bg);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .letter-card {
+            background: #fff;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .final-reveal {
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section id="step1" class="active">
+        <div class="avatar">✨</div>
+        <h1>Hey Beautiful</h1>
+        <p>Do you even know how cute you are?</p>
+        <button class="btn" onclick="startMeter()">Open My Heart 💗</button>
+    </section>
+
+    <section id="step2">
+        <h2>Measuring your cuteness...</h2>
+        <div class="progress-container"><div id="fill" class="progress-fill"></div></div>
+        <h1 id="percentage">0%</h1>
+        <p id="warning" style="color: #ff99cc;"></p>
+    </section>
+
+    <section id="step3">
+        <h2>Just for you</h2>
+        <div class="list-item" onclick="reveal(this, 'You look adorable')">🤍</div>
+        <div class="list-item" onclick="reveal(this, 'You have the sweetest vibe')">🤍</div>
+        <div class="list-item" onclick="reveal(this, 'You make things feel lighter')">🤍</div>
+        <button class="btn" id="nextBtn" style="display:none;" onclick="nextStep(4)">Read Note ➔</button>
+    </section>
+
+    <section id="step4">
+        <div class="letter-card">
+            <p id="letter-text"></p>
+            <button class="btn" id="oneMoreBtn" style="display:none; width:100%;" onclick="nextStep(5)">One more thing... ➔</button>
+        </div>
+    </section>
+
+    <section id="step5">
+        <div class="avatar">💌</div>
+        <p class="final-reveal">You are special for someone and precious for someone...</p>
+        <p style="font-style: italic; margin-top: 20px;">Hi, my name is <b>Someone</b>.</p>
+        <button class="btn" onclick="location.reload()">Back to Start</button>
+    </section>
+</div>
+
+<script>
+    function nextStep(step) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        if(step === 4) typeLetter();
+    }
+
+    function startMeter() {
+        nextStep(2);
+        let width = 0;
+        let interval = setInterval(() => {
+            width++;
+            if (width <= 100) document.getElementById('fill').style.width = width + '%';
+            document.getElementById('percentage').innerText = width + '%';
+            if (width === 120) {
+                clearInterval(interval);
+                document.getElementById('warning').innerText = "⚠️ WARNING: TOO CUTE TO HANDLE";
+                setTimeout(() => nextStep(3), 1500);
+            }
+        }, 30);
+    }
+
+    let count = 0;
+    function reveal(el, text) {
+        if (!el.classList.contains('revealed')) {
+            el.innerText = text;
+            el.style.background = "rgba(255, 77, 148, 0.2)";
+            el.classList.add('revealed');
+            count++;
+            if (count === 3) document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+    }
+
+    function typeLetter() {
+        const text = "I just wanted to tell you something... You really are special in a way that's hard to explain. There's a sweetness in the way you smile, and something genuine about you that just feels good to be around.";
+        let i = 0;
+        const target = document.getElementById('letter-text');
+        function typing() {
+            if (i < text.length) {
+                target.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, 40);
+            } else {
+                document.getElementById('oneMoreBtn').style.display = 'block';
+            }
+        }
+        typing();
+    }
+</script>
+
+</body>
+</html>
